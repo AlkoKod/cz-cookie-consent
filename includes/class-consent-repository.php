@@ -49,6 +49,18 @@ class CZCC_Consent_Repository {
 	}
 
 	/**
+	 * Whether an address is a public one. A private, loopback or reserved
+	 * REMOTE_ADDR on a live site means PHP sits behind a reverse proxy that
+	 * does not pass the real client IP.
+	 *
+	 * @param string $ip IP address.
+	 * @return bool
+	 */
+	public static function ip_is_public( $ip ) {
+		return false !== filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE );
+	}
+
+	/**
 	 * Inserts one consent record.
 	 *
 	 * @param array $data {

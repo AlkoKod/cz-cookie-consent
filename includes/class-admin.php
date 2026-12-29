@@ -954,6 +954,18 @@ class CZCC_Admin {
 						</td>
 					</tr>
 				<?php endif; ?>
+				<tr>
+					<td><?php esc_html_e( 'Client IP detection', 'cz-cookie-consent' ); ?></td>
+					<td>
+						<?php $client_ip = CZCC_Consent_Repository::client_ip(); ?>
+						<?php if ( '' !== $client_ip && CZCC_Consent_Repository::ip_is_public( $client_ip ) ) : ?>
+							<span class="czcc-badge czcc-badge-ok"><?php esc_html_e( 'OK', 'cz-cookie-consent' ); ?></span>
+						<?php else : ?>
+							<span class="czcc-badge"><?php esc_html_e( 'Private or local address', 'cz-cookie-consent' ); ?></span>
+							<p class="description"><?php esc_html_e( 'Your request reached PHP from a private or local address. On a local development site this is expected. On a live site it means a reverse proxy (Varnish, Cloudflare, load balancer) does not pass the visitor IP to PHP: all visitors then share one IP hash in the consent log and one rate limit. Restore the real IP on the web server, or return it from the czcc_client_ip filter.', 'cz-cookie-consent' ); ?></p>
+						<?php endif; ?>
+					</td>
+				</tr>
 				<tr><td><?php esc_html_e( 'CookieConsent library', 'cz-cookie-consent' ); ?></td><td><?php echo esc_html( CZCC_COOKIECONSENT_VERSION ); ?></td></tr>
 				<tr><td><?php esc_html_e( 'iframemanager library', 'cz-cookie-consent' ); ?></td><td><?php echo esc_html( CZCC_IFRAMEMANAGER_VERSION ); ?></td></tr>
 				<tr>

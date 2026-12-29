@@ -47,7 +47,12 @@ class CZCC_Plugin {
 
 		if ( is_admin() ) {
 			CZCC_Admin::init();
-		} else {
+		}
+
+		// admin-ajax.php counts as "admin" but renders frontend content
+		// (load more, AJAX filters, popups), so the shortcode and the iframe
+		// wrapping must be available there too.
+		if ( ! is_admin() || wp_doing_ajax() ) {
 			CZCC_Frontend::init();
 		}
 	}

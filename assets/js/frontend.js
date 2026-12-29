@@ -91,23 +91,37 @@
 			return;
 		}
 		var cookie = CC.getCookie();
-		var headers = { 'Content-Type': 'application/json' };
-		if (cfg.rest.nonce) {
-			headers['X-WP-Nonce'] = cfg.rest.nonce;
+		var body = JSON.stringify({
+			uuid: cookie.consentId,
+			categories: prefs.acceptedCategories,
+			services: prefs.acceptedServices,
+			gcm: gcm,
+			language: cfg.lang,
+			revision: String(cfg.revision),
+			source: source
+		});
+
+		function post(withNonce) {
+			var headers = { 'Content-Type': 'application/json' };
+			if (withNonce) {
+				headers['X-WP-Nonce'] = cfg.rest.nonce;
+			}
+			return fetch(cfg.rest.url, {
+				method: 'POST',
+				headers: headers,
+				keepalive: true,
+				body: body
+			});
 		}
-		fetch(cfg.rest.url, {
-			method: 'POST',
-			headers: headers,
-			keepalive: true,
-			body: JSON.stringify({
-				uuid: cookie.consentId,
-				categories: prefs.acceptedCategories,
-				services: prefs.acceptedServices,
-				gcm: gcm,
-				language: cfg.lang,
-				revision: String(cfg.revision),
-				source: source
-			})
+
+		post(!!cfg.rest.nonce).then(function (response) {
+			// A nonce baked into a cached page goes stale (HTTP 403). Log the
+			// consent anonymously instead of losing the record.
+			if (response.status === 403 && cfg.rest.nonce) {
+				log('stale REST nonce, retrying anonymously');
+				return post(false);
+			}
+			return response;
 		}).then(function (response) {
 			log('consent stored on server', response.status);
 		}).catch(function (error) {
@@ -289,6 +303,23 @@
 		return categories;
 	}
 
+	// "singular|plural" as understood by CookieConsent, plus an optional third
+	// form for counts of 5 and more ("služba|služby|služeb").
+	var counterForms = String(texts.service_counter || 'service|services').split('|');
+
+	function fixServiceCounters(modal) {
+		if (counterForms.length < 3 || !modal || !modal.querySelectorAll) {
+			return;
+		}
+		[].forEach.call(modal.querySelectorAll('[data-servicecounter]'), function (el) {
+			var count = parseInt(el.getAttribute('data-servicecounter'), 10);
+			if (count >= 5) {
+				el.setAttribute('data-counterlabel', counterForms[2]);
+				el.textContent = count + ' ' + counterForms[2];
+			}
+		});
+	}
+
 	function buildTranslations() {
 		var footer = '';
 		if (cfg.privacyUrl) {
@@ -328,7 +359,7 @@
 				acceptNecessaryBtn: texts.reject_all || 'Reject optional',
 				savePreferencesBtn: texts.save_preferences || 'Save preferences',
 				closeIconLabel: texts.close || 'Close',
-				serviceCounterLabel: 'service|services',
+				serviceCounterLabel: counterForms.slice(0, 2).join('|'),
 				sections: sections
 			}
 		};
@@ -420,6 +451,12 @@
 		onChange: function (param) {
 			log('onChange', param.changedCategories, param.changedServices);
 			handleConsentAction('update');
+		},
+
+		onModalReady: function (param) {
+			if (param && param.modalName === 'preferencesModal') {
+				fixServiceCounters(param.modal);
+			}
 		}
 	});
 

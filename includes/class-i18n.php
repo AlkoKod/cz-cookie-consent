@@ -74,6 +74,7 @@ class CZCC_I18n {
 				'iframe_notice'         => 'Tento obsah je hostován třetí stranou. Jeho zobrazením souhlasíte s podmínkami služby {service}.',
 				'iframe_load_btn'       => 'Povolit obsah',
 				'iframe_load_all_btn'   => 'Povolit vždy',
+				'service_counter'       => 'služba|služby|služeb',
 			),
 			'en' => array(
 				'banner_title'          => 'We value your privacy',
@@ -100,6 +101,7 @@ class CZCC_I18n {
 				'iframe_notice'         => 'This content is hosted by a third party. By showing it you accept the terms of service of {service}.',
 				'iframe_load_btn'       => 'Load content',
 				'iframe_load_all_btn'   => 'Always allow',
+				'service_counter'       => 'service|services',
 			),
 		);
 	}

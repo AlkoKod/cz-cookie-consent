@@ -64,6 +64,10 @@ class CZCC_Settings {
 					'enabled'  => true,
 					'category' => 'functional',
 				),
+				'vimeo'           => array(
+					'enabled'  => true,
+					'category' => 'functional',
+				),
 				'facebook-embed'  => array(
 					'enabled'  => true,
 					'category' => 'marketing',
