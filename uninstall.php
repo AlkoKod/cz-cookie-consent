@@ -12,6 +12,9 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
 require_once __DIR__ . '/includes/class-db.php';
 
+// Cached GitHub release lookup of the updater (not user data, always removed).
+delete_site_transient( 'czcc_github_release' );
+
 /**
  * Removes per-site options and consent rows if the site opted in.
  *
@@ -55,10 +58,8 @@ if ( is_multisite() ) {
 		delete_site_option( 'czcc_network_settings' );
 		delete_site_option( 'czcc_network_mode' );
 	}
-} else {
-	if ( czcc_uninstall_site() ) {
-		CZCC_DB::drop();
-		delete_site_option( 'czcc_network_settings' );
-		delete_site_option( 'czcc_network_mode' );
-	}
+} elseif ( czcc_uninstall_site() ) {
+	CZCC_DB::drop();
+	delete_site_option( 'czcc_network_settings' );
+	delete_site_option( 'czcc_network_mode' );
 }

@@ -1,21 +1,699 @@
-# Copyright (C) 2026 Innovative Business s.r.o.
+# Copyright (C) 2026 Aleš Sýkora / Punkweb.cz
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: CZ Cookie Consent 1.0.0\n"
-"Report-Msgid-Bugs-To: https://github.com/AlkoKod/cz-cookie-consent/issues\n"
-"POT-Creation-Date: 2026-08-21T00:00:00+00:00\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"X-Generator: WP-CLI 2.11\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-29T15:03:37+00:00\n"
+"Project-Id-Version: PunkCookies – Cookies Consent Manager 1.5.0\n"
+"Report-Msgid-Bugs-To: https://github.com/AlkoKod/cz-cookie-consent/issues\n"
 "X-Domain: cz-cookie-consent\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
-# Regenerate this template with:
-#   wp i18n make-pot . languages/cz-cookie-consent.pot
-# Admin UI strings use the 'cz-cookie-consent' text domain. Frontend banner
-# texts are stored in plugin settings (editable per language in admin) and
-# are intentionally NOT part of this gettext template.
+#. Plugin Name of the plugin
+#: cz-cookie-consent.php:10
+#: includes/class-admin.php:250
+msgid "PunkCookies – Cookies Consent Manager"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: cz-cookie-consent.php:11
+msgid "https://github.com/AlkoKod/cz-cookie-consent"
+msgstr ""
+
+#. Description of the plugin
+#: cz-cookie-consent.php:13
+msgid "Cookie consent banner s Google Consent Mode v2, logováním souhlasů, podporou multisite a kompatibilitou s GTM4WP. Postaveno na knihovnách Orestbida CookieConsent v3 a iframemanager."
+msgstr ""
+
+#. Author of the plugin
+#: cz-cookie-consent.php:17
+msgid "Aleš Sýkora / Punkweb.cz"
+msgstr ""
+
+#. Author URI of the plugin
+#: cz-cookie-consent.php:18
+msgid "https://punkweb.cz/"
+msgstr ""
+
+#: includes/class-admin.php:36
+#: includes/class-admin.php:37
+#: includes/class-admin.php:50
+#: includes/class-admin.php:51
+msgid "PunkCookies"
+msgstr ""
+
+#: includes/class-admin.php:58
+#: includes/class-admin.php:59
+msgid "PunkCookies Log"
+msgstr ""
+
+#: includes/class-admin.php:87
+#: includes/class-admin.php:117
+#: includes/class-admin.php:151
+#: includes/class-admin.php:178
+#: includes/class-admin.php:181
+#: includes/class-admin.php:194
+#: includes/class-admin.php:218
+msgid "Insufficient permissions."
+msgstr ""
+
+#: includes/class-admin.php:90
+msgid "Cookie consent settings are enforced network-wide and cannot be changed per site."
+msgstr ""
+
+#: includes/class-admin.php:258
+msgid "GitHub"
+msgstr ""
+
+#: includes/class-admin.php:259
+msgid "GTM guide"
+msgstr ""
+
+#: includes/class-admin.php:326
+#: includes/class-admin.php:1008
+msgid "General"
+msgstr ""
+
+#: includes/class-admin.php:327
+#: includes/class-admin.php:1009
+msgid "Design"
+msgstr ""
+
+#: includes/class-admin.php:328
+#: includes/class-admin.php:1010
+msgid "Categories & services"
+msgstr ""
+
+#: includes/class-admin.php:329
+#: includes/class-admin.php:1011
+msgid "Texts"
+msgstr ""
+
+#: includes/class-admin.php:330
+#: includes/class-admin.php:1012
+msgid "Iframe blocking"
+msgstr ""
+
+#: includes/class-admin.php:331
+msgid "Consent log"
+msgstr ""
+
+#: includes/class-admin.php:332
+msgid "Tools & debug"
+msgstr ""
+
+#: includes/class-admin.php:351
+msgid "Settings saved."
+msgstr ""
+
+#: includes/class-admin.php:354
+msgid "Site configuration removed. This site now inherits the network defaults."
+msgstr ""
+
+#. translators: %d: number of deleted records.
+#: includes/class-admin.php:358
+#, php-format
+msgid "%d consent records deleted."
+msgstr ""
+
+#: includes/class-admin.php:362
+msgid "Cookie consent settings are enforced network-wide by the network administrator. Only the consent log and tools are available here."
+msgstr ""
+
+#: includes/class-admin.php:409
+msgid "This site uses its own configuration and ignores the network defaults."
+msgstr ""
+
+#: includes/class-admin.php:410
+msgid "Discard this site's configuration and inherit the network defaults?"
+msgstr ""
+
+#: includes/class-admin.php:410
+msgid "Reset to network defaults"
+msgstr ""
+
+#: includes/class-admin.php:413
+msgid "This site inherits the network defaults. Saving this form creates a site-specific configuration that overrides them."
+msgstr ""
+
+#: includes/class-admin.php:439
+msgid "Save settings"
+msgstr ""
+
+#: includes/class-admin.php:529
+msgid "Consent"
+msgstr ""
+
+#: includes/class-admin.php:531
+msgid "Consent validity (days)"
+msgstr ""
+
+#: includes/class-admin.php:533
+msgid "182 = 6 months, 365 = 12 months. After expiry the banner is shown again."
+msgstr ""
+
+#: includes/class-admin.php:536
+msgid "Configuration version (revision)"
+msgstr ""
+
+#: includes/class-admin.php:538
+msgid "Increase after changing categories/services or texts in a way that requires new consent. The banner is shown again to everyone."
+msgstr ""
+
+#: includes/class-admin.php:543
+msgid "Banner appearance"
+msgstr ""
+
+#: includes/class-admin.php:546
+msgid "Banner layout"
+msgstr ""
+
+#: includes/class-admin.php:554
+msgid "Banner position"
+msgstr ""
+
+#: includes/class-admin.php:562
+msgid "Preferences layout"
+msgstr ""
+
+#: includes/class-admin.php:572
+msgid "Show \"Reject optional\" button"
+msgstr ""
+
+#: includes/class-admin.php:573
+msgid "Equal weight accept/reject buttons"
+msgstr ""
+
+#: includes/class-admin.php:574
+msgid "Flip button order"
+msgstr ""
+
+#: includes/class-admin.php:575
+msgid "Block page interaction until a choice is made"
+msgstr ""
+
+#: includes/class-admin.php:576
+msgid "Hide banner from bots/crawlers"
+msgstr ""
+
+#: includes/class-admin.php:582
+msgid "Google Consent Mode"
+msgstr ""
+
+#: includes/class-admin.php:585
+msgid "functionality_storage default"
+msgstr ""
+
+#: includes/class-admin.php:592
+msgid "wait_for_update (ms)"
+msgstr ""
+
+#: includes/class-admin.php:596
+msgid "Use \"granted\" only if you treat functional storage as strictly necessary. All other signals default to denied (security_storage is always granted)."
+msgstr ""
+
+#: includes/class-admin.php:599
+msgid "Enable url_passthrough"
+msgstr ""
+
+#: includes/class-admin.php:600
+msgid "Enable ads_data_redaction"
+msgstr ""
+
+#: includes/class-admin.php:601
+msgid "GTM4WP compatibility: suppress/align its own Consent Mode default block"
+msgstr ""
+
+#: includes/class-admin.php:607
+msgid "Data management"
+msgstr ""
+
+#: includes/class-admin.php:609
+msgid "Auto-purge expired consents after (days, 0 = never)"
+msgstr ""
+
+#: includes/class-admin.php:614
+msgid "Delete all plugin data on uninstall"
+msgstr ""
+
+#: includes/class-admin.php:615
+msgid "Debug mode (console logging)"
+msgstr ""
+
+#: includes/class-admin.php:634
+msgid "Background"
+msgstr ""
+
+#: includes/class-admin.php:635
+msgid "Text"
+msgstr ""
+
+#: includes/class-admin.php:636
+msgid "Secondary text"
+msgstr ""
+
+#: includes/class-admin.php:637
+msgid "Links"
+msgstr ""
+
+#: includes/class-admin.php:638
+msgid "Primary button background"
+msgstr ""
+
+#: includes/class-admin.php:639
+msgid "Primary button text"
+msgstr ""
+
+#: includes/class-admin.php:640
+msgid "Primary button hover"
+msgstr ""
+
+#: includes/class-admin.php:641
+msgid "Secondary button background"
+msgstr ""
+
+#: includes/class-admin.php:642
+msgid "Secondary button text"
+msgstr ""
+
+#: includes/class-admin.php:643
+msgid "Secondary button hover"
+msgstr ""
+
+#: includes/class-admin.php:644
+msgid "Toggle: on"
+msgstr ""
+
+#: includes/class-admin.php:645
+msgid "Toggle: off"
+msgstr ""
+
+#: includes/class-admin.php:646
+msgid "Page overlay"
+msgstr ""
+
+#: includes/class-admin.php:652
+msgid "Theme"
+msgstr ""
+
+#: includes/class-admin.php:654
+msgid "Banner theme"
+msgstr ""
+
+#: includes/class-admin.php:656
+msgid "Light (default)"
+msgstr ""
+
+#: includes/class-admin.php:657
+msgid "Dark"
+msgstr ""
+
+#: includes/class-admin.php:658
+msgid "Auto (follows visitor's prefers-color-scheme)"
+msgstr ""
+
+#: includes/class-admin.php:660
+msgid "Custom colors below override the chosen theme in both light and dark mode."
+msgstr ""
+
+#: includes/class-admin.php:662
+msgid "Font"
+msgstr ""
+
+#: includes/class-admin.php:664
+msgid "Banner font"
+msgstr ""
+
+#: includes/class-admin.php:666
+msgid "Library default"
+msgstr ""
+
+#: includes/class-admin.php:667
+msgid "Inherit from website (recommended)"
+msgstr ""
+
+#: includes/class-admin.php:668
+#: includes/class-admin.php:672
+msgid "Custom font stack"
+msgstr ""
+
+#: includes/class-admin.php:674
+msgid "Used only with the \"Custom font stack\" option. The font itself must already be loaded by your theme."
+msgstr ""
+
+#: includes/class-admin.php:679
+msgid "Colors"
+msgstr ""
+
+#: includes/class-admin.php:680
+msgid "Leave a color empty to keep the theme default. Use \"Clear\" in the picker to reset a color."
+msgstr ""
+
+#: includes/class-admin.php:704
+msgid "Enabled categories"
+msgstr ""
+
+#: includes/class-admin.php:704
+msgid "The \"necessary\" category is always enabled and cannot be turned off by visitors."
+msgstr ""
+
+#: includes/class-admin.php:714
+msgid "Services"
+msgstr ""
+
+#: includes/class-admin.php:714
+msgid "Enable the services actually used on this website and check their category. Disabled services are not offered in the banner."
+msgstr ""
+
+#: includes/class-admin.php:719
+msgid "Enabled"
+msgstr ""
+
+#: includes/class-admin.php:720
+#: includes/class-admin.php:837
+msgid "Service"
+msgstr ""
+
+#: includes/class-admin.php:721
+msgid "Provider"
+msgstr ""
+
+#: includes/class-admin.php:722
+msgid "Category"
+msgstr ""
+
+#: includes/class-admin.php:723
+msgid "Cookies"
+msgstr ""
+
+#: includes/class-admin.php:724
+msgid "Type"
+msgstr ""
+
+#: includes/class-admin.php:754
+msgid "Custom services (JSON)"
+msgstr ""
+
+#: includes/class-admin.php:754
+msgid "Add your own services as a JSON object keyed by slug. Fields: name, provider, category, description {lang: text}, cookies [], domains [], gcm [], iframe (bool), embed_url (for iframe services, use {data-id}), default_enabled, required."
+msgstr ""
+
+#: includes/class-admin.php:770
+msgid "Banner texts per language. The language shown to a visitor follows the WordPress locale (WPML/Polylang compatible). HTML is allowed in descriptions."
+msgstr ""
+
+#: includes/class-admin.php:778
+msgid "remove on save"
+msgstr ""
+
+#: includes/class-admin.php:794
+msgid "Privacy policy URL"
+msgstr ""
+
+#: includes/class-admin.php:802
+msgid "Add language"
+msgstr ""
+
+#: includes/class-admin.php:805
+msgid "Two-letter code. English texts are copied as a starting point."
+msgstr ""
+
+#: includes/class-admin.php:820
+msgid "Behavior"
+msgstr ""
+
+#: includes/class-admin.php:824
+msgid "Automatically replace known iframes in content with consent placeholders (YouTube, Google Maps, Facebook, Instagram)"
+msgstr ""
+
+#: includes/class-admin.php:825
+msgid "Load video thumbnails before consent (transmits the visitor IP to the provider!)"
+msgstr ""
+
+#: includes/class-admin.php:831
+msgid "Iframe services"
+msgstr ""
+
+#: includes/class-admin.php:831
+msgid "Blocked services show an \"Allow content\" placeholder until the selected category (or the individual service) is accepted."
+msgstr ""
+
+#: includes/class-admin.php:836
+msgid "Blocked"
+msgstr ""
+
+#: includes/class-admin.php:838
+msgid "Unblocked by category"
+msgstr ""
+
+#: includes/class-admin.php:867
+msgid "Manual markup: <div data-service=\"youtube\" data-id=\"VIDEO_ID\" data-autoscale></div>."
+msgstr ""
+
+#: includes/class-admin.php:883
+msgid "Total consents"
+msgstr ""
+
+#: includes/class-admin.php:884
+msgid "Last 30 days"
+msgstr ""
+
+#: includes/class-admin.php:885
+msgid "Accept all"
+msgstr ""
+
+#: includes/class-admin.php:886
+msgid "Reject all"
+msgstr ""
+
+#: includes/class-admin.php:887
+msgid "Custom"
+msgstr ""
+
+#: includes/class-admin.php:888
+msgid "Updates"
+msgstr ""
+
+#: includes/class-admin.php:919
+msgid "Export CSV"
+msgstr ""
+
+#: includes/class-admin.php:920
+msgid "Delete expired"
+msgstr ""
+
+#: includes/class-admin.php:921
+msgid "Really delete ALL consent records of this site?"
+msgstr ""
+
+#: includes/class-admin.php:921
+msgid "Delete all"
+msgstr ""
+
+#: includes/class-admin.php:926
+#: includes/class-admin.php:1142
+msgid "Search consent ID"
+msgstr ""
+
+#: includes/class-admin.php:938
+msgid "Status"
+msgstr ""
+
+#: includes/class-admin.php:942
+msgid "Plugin version"
+msgstr ""
+
+#: includes/class-admin.php:943
+msgid "DB schema version"
+msgstr ""
+
+#: includes/class-admin.php:944
+msgid "Consent table"
+msgstr ""
+
+#: includes/class-admin.php:945
+msgid "Records (this site)"
+msgstr ""
+
+#: includes/class-admin.php:948
+msgid "Network configuration mode"
+msgstr ""
+
+#: includes/class-admin.php:952
+msgid "this site uses its own configuration"
+msgstr ""
+
+#: includes/class-admin.php:952
+msgid "this site inherits the network defaults"
+msgstr ""
+
+#: includes/class-admin.php:958
+msgid "Client IP detection"
+msgstr ""
+
+#: includes/class-admin.php:962
+msgid "OK"
+msgstr ""
+
+#: includes/class-admin.php:964
+msgid "Private or local address"
+msgstr ""
+
+#: includes/class-admin.php:965
+msgid "Your request reached PHP from a private or local address. On a local development site this is expected. On a live site it means a reverse proxy (Varnish, Cloudflare, load balancer) does not pass the visitor IP to PHP: all visitors then share one IP hash in the consent log and one rate limit. Restore the real IP on the web server, or return it from the czcc_client_ip filter."
+msgstr ""
+
+#: includes/class-admin.php:969
+msgid "CookieConsent library"
+msgstr ""
+
+#: includes/class-admin.php:970
+msgid "iframemanager library"
+msgstr ""
+
+#. translators: %s: version
+#: includes/class-admin.php:975
+#, php-format
+msgid "Active, version %s"
+msgstr ""
+
+#: includes/class-admin.php:977
+msgid "GTM4WP 1.x detected: keep \"Google Consent Mode\" integration in GTM4WP disabled, or leave it enabled — this plugin aligns its flags either way. GTM4WP 2.x is handled fully automatically."
+msgstr ""
+
+#: includes/class-admin.php:980
+msgid "Not active (the plugin works standalone; GTM must then be inserted by other means)."
+msgstr ""
+
+#: includes/class-admin.php:989
+msgid "Current frontend configuration (debug)"
+msgstr ""
+
+#: includes/class-admin.php:992
+msgid "Debug mode is ON: the frontend logs consent events to the browser console."
+msgstr ""
+
+#: includes/class-admin.php:992
+msgid "Debug mode is OFF."
+msgstr ""
+
+#: includes/class-admin.php:1021
+msgid "network settings"
+msgstr ""
+
+#: includes/class-admin.php:1024
+msgid "Network settings saved."
+msgstr ""
+
+#: includes/class-admin.php:1070
+msgid "Off"
+msgstr ""
+
+#: includes/class-admin.php:1071
+msgid "Every site configures the plugin independently."
+msgstr ""
+
+#: includes/class-admin.php:1074
+msgid "Network defaults"
+msgstr ""
+
+#: includes/class-admin.php:1075
+msgid "Sites inherit this configuration until they save their own; a site can reset back to it."
+msgstr ""
+
+#: includes/class-admin.php:1078
+msgid "Enforce"
+msgstr ""
+
+#: includes/class-admin.php:1079
+msgid "This configuration applies everywhere, per-site settings are locked."
+msgstr ""
+
+#: includes/class-admin.php:1082
+msgid "Network mode"
+msgstr ""
+
+#: includes/class-admin.php:1114
+msgid "Save network settings"
+msgstr ""
+
+#: includes/class-admin.php:1129
+msgid "network log"
+msgstr ""
+
+#: includes/class-admin.php:1139
+msgid "Export CSV (all sites)"
+msgstr ""
+
+#: includes/class-consent-log-table.php:49
+msgid "ID"
+msgstr ""
+
+#: includes/class-consent-log-table.php:50
+msgid "Consent ID"
+msgstr ""
+
+#: includes/class-consent-log-table.php:51
+msgid "Categories"
+msgstr ""
+
+#: includes/class-consent-log-table.php:52
+msgid "Consent Mode"
+msgstr ""
+
+#: includes/class-consent-log-table.php:53
+msgid "Lang"
+msgstr ""
+
+#: includes/class-consent-log-table.php:54
+msgid "Source"
+msgstr ""
+
+#: includes/class-consent-log-table.php:55
+msgid "Created"
+msgstr ""
+
+#: includes/class-consent-log-table.php:56
+msgid "Expires"
+msgstr ""
+
+#: includes/class-consent-log-table.php:59
+msgid "Site"
+msgstr ""
+
+#: includes/class-consent-log-table.php:107
+msgid "All sources"
+msgstr ""
+
+#: includes/class-consent-log-table.php:112
+msgid "Filter"
+msgstr ""
+
+#: includes/class-rest-controller.php:97
+msgid "Too many requests."
+msgstr ""
+
+#: includes/class-rest-controller.php:145
+msgid "Invalid consent mode state."
+msgstr ""
+
+#: includes/class-rest-controller.php:161
+msgid "Could not store consent."
+msgstr ""
+
+#: includes/class-updater.php:198
+msgid "See the release page on GitHub."
+msgstr ""
+
+#: includes/class-updater.php:211
+msgid "Cookie consent banner with Google Consent Mode v2, consent logging, multisite support and GTM4WP compatibility."
+msgstr ""
+
+#: includes/class-updater.php:243
+msgid "The update package could not be prepared (folder rename failed)."
+msgstr ""

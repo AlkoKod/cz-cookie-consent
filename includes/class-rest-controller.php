@@ -9,7 +9,7 @@
  * classic nonce cannot be relied on for logged-out visitors (a nonce baked
  * into a cached page goes stale). Protection instead:
  *  - strict input validation against the known configuration,
- *  - rate limiting per hashed IP,
+ *  - rate limiting per visitor (IP + consent id) and per IP,
  *  - no raw personal data is ever stored,
  *  - the endpoint can only append consent log rows, nothing else.
  * For logged-in users the standard REST cookie auth + nonce applies, which
@@ -25,8 +25,9 @@ defined( 'ABSPATH' ) || exit;
  */
 class CZCC_REST_Controller {
 
-	const RATE_LIMIT_MAX    = 20;
-	const RATE_LIMIT_WINDOW = 600; // seconds.
+	const RATE_LIMIT_MAX    = 20;  // Per visitor (IP + consent id) and window.
+	const RATE_LIMIT_IP_MAX = 300; // Per IP and window (shared NAT / proxy friendly).
+	const RATE_LIMIT_WINDOW = 600; // Seconds.
 
 	/**
 	 * Registers routes.
@@ -92,7 +93,7 @@ class CZCC_REST_Controller {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public static function save_consent( WP_REST_Request $request ) {
-		if ( ! self::rate_limit_ok() ) {
+		if ( ! self::rate_limit_ok( (string) $request['uuid'] ) ) {
 			return new WP_Error( 'czcc_rate_limited', __( 'Too many requests.', 'cz-cookie-consent' ), array( 'status' => 429 ) );
 		}
 
@@ -164,24 +165,61 @@ class CZCC_REST_Controller {
 	}
 
 	/**
-	 * Sliding-window rate limit per hashed IP.
+	 * Fixed-window rate limit.
 	 *
+	 * Two buckets: a strict one per visitor (IP + consent id) and a generous
+	 * one per IP. Many visitors legitimately share one address (office or
+	 * mobile carrier NAT, or a reverse proxy when the real client IP is not
+	 * passed to PHP), so a strict per-IP limit alone would silently drop
+	 * valid consent records.
+	 *
+	 * @param string $uuid Consent id from the request.
 	 * @return bool True when the request is allowed.
 	 */
-	private static function rate_limit_ok() {
+	private static function rate_limit_ok( $uuid ) {
 		$ip = CZCC_Consent_Repository::client_ip();
 		if ( '' === $ip ) {
 			return true;
 		}
 
-		$key   = 'czcc_rl_' . md5( $ip );
-		$count = (int) get_transient( $key );
+		/**
+		 * Filters the maximum number of consent writes per IP address
+		 * within one rate limit window (10 minutes).
+		 *
+		 * @param int    $max Maximum number of requests.
+		 * @param string $ip  Client IP address.
+		 */
+		$ip_max = (int) apply_filters( 'czcc_rate_limit_ip_max', self::RATE_LIMIT_IP_MAX, $ip );
 
-		if ( $count >= self::RATE_LIMIT_MAX ) {
-			return false;
+		// Check both buckets before counting, so a blocked request does not
+		// consume the other bucket.
+		$buckets = array(
+			'czcc_rl_' . md5( $ip . '|' . $uuid ) => self::RATE_LIMIT_MAX,
+			'czcc_rl_' . md5( $ip )               => max( 1, $ip_max ),
+		);
+
+		$now    = time();
+		$states = array();
+		foreach ( $buckets as $key => $max ) {
+			$state = get_transient( $key );
+			if ( ! is_array( $state ) || ! isset( $state['count'], $state['start'] ) || $now - (int) $state['start'] >= self::RATE_LIMIT_WINDOW ) {
+				$state = array(
+					'count' => 0,
+					'start' => $now,
+				);
+			}
+			if ( (int) $state['count'] >= $max ) {
+				return false;
+			}
+			$states[ $key ] = $state;
 		}
 
-		set_transient( $key, $count + 1, self::RATE_LIMIT_WINDOW );
+		foreach ( $states as $key => $state ) {
+			++$state['count'];
+			// The window is anchored at its first request; the TTL is only
+			// the remaining time, so steady traffic cannot extend it forever.
+			set_transient( $key, $state, max( 1, self::RATE_LIMIT_WINDOW - ( $now - (int) $state['start'] ) ) );
+		}
 
 		return true;
 	}

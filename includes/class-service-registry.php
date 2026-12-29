@@ -163,6 +163,21 @@ class CZCC_Service_Registry {
 				'default_enabled' => true,
 				'required'        => false,
 			),
+			'vimeo'                    => array(
+				'name'            => 'Vimeo',
+				'provider'        => 'Vimeo',
+				'category'        => 'functional',
+				'description'     => array(
+					'cs' => 'Vložená videa Vimeo. Do udělení souhlasu jsou nahrazena zástupným obsahem.',
+					'en' => 'Embedded Vimeo videos. Replaced by a placeholder until consent is given.',
+				),
+				'cookies'         => array( 'vuid', 'player' ),
+				'domains'         => array( 'vimeo.com', 'player.vimeo.com', 'vimeocdn.com' ),
+				'gcm'             => array( 'functionality_storage' ),
+				'iframe'          => true,
+				'default_enabled' => true,
+				'required'        => false,
+			),
 			'google-maps'              => array(
 				'name'            => 'Google Maps',
 				'provider'        => 'Google',

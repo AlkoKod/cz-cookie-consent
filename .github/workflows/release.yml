@@ -1,0 +1,39 @@
+name: Release
+
+# Pushing a tag like v1.5.0 builds cz-cookie-consent.zip and attaches it to
+# the GitHub release for that tag (creating the release when it does not
+# exist yet). The built-in updater installs this asset on client sites.
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that the tag matches the plugin version
+        run: |
+          version="${TAG#v}"
+          grep -Eq "^ \* Version: +${version//./\\.}$" cz-cookie-consent.php
+          grep -Fq "define( 'CZCC_VERSION', '${version}' );" cz-cookie-consent.php
+          grep -Eq "^Stable tag: +${version//./\\.}$" readme.txt
+
+      - name: Build the plugin zip
+        run: git archive --format=zip --prefix=cz-cookie-consent/ -o cz-cookie-consent.zip "$TAG"
+
+      - name: Attach the zip to the release
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" cz-cookie-consent.zip --clobber
+          else
+            gh release create "$TAG" cz-cookie-consent.zip --title "$TAG" --generate-notes
+          fi

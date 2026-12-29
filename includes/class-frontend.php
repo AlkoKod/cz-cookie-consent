@@ -52,6 +52,49 @@ class CZCC_Frontend {
 	}
 
 	/**
+	 * Whether the current request renders a page builder / customizer
+	 * canvas, where the banner and iframe placeholders only get in the way.
+	 *
+	 * @return bool
+	 */
+	public static function is_builder_context() {
+		static $cache = null;
+		if ( null !== $cache ) {
+			return $cache;
+		}
+
+		$is_builder = false;
+
+		if ( function_exists( 'bricks_is_builder' ) && bricks_is_builder() ) {
+			$is_builder = true;
+		} elseif ( function_exists( 'bricks_is_builder_call' ) && bricks_is_builder_call() ) {
+			$is_builder = true;
+		} elseif ( function_exists( 'is_customize_preview' ) && is_customize_preview() ) {
+			$is_builder = true;
+		} else {
+			// Elementor, Oxygen, Beaver Builder, Divi, Breakdance editor canvases.
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only presence check.
+			$query = array_keys( $_GET );
+			foreach ( array( 'elementor-preview', 'ct_builder', 'fl_builder', 'et_fb', 'breakdance' ) as $flag ) {
+				if ( in_array( $flag, $query, true ) ) {
+					$is_builder = true;
+					break;
+				}
+			}
+		}
+
+		/**
+		 * Filters whether the banner and iframe wrapping are skipped for
+		 * the current request (page builder canvas, customizer preview).
+		 *
+		 * @param bool $is_builder Whether a builder context was detected.
+		 */
+		$cache = (bool) apply_filters( 'czcc_is_builder_context', $is_builder );
+
+		return $cache;
+	}
+
+	/**
 	 * Google Consent Mode default state derived from settings.
 	 *
 	 * @return array<string, string>
@@ -120,7 +163,7 @@ class CZCC_Frontend {
 		var m = document.cookie.match(/(?:^|;\s*)czcc_consent=([^;]*)/);
 		if (m) {
 			var c = JSON.parse(decodeURIComponent(m[1]));
-			if (c && c.categories && String(c.revision) === String(cfg.revision)) { stored = c; }
+			if (c && Object.prototype.toString.call(c.categories) === '[object Array]' && String(c.revision) === String(cfg.revision)) { stored = c; }
 		}
 	} catch (e) {}
 	var state = cfg.state, granted = {};
@@ -204,6 +247,10 @@ JS;
 	 * Enqueues banner assets and the frontend configuration.
 	 */
 	public static function enqueue_assets() {
+		if ( self::is_builder_context() ) {
+			return;
+		}
+
 		$settings = CZCC_Settings::get();
 		$debug    = ! empty( $settings['debug'] );
 
@@ -296,41 +343,41 @@ JS;
 		$privacy_url  = isset( $privacy_urls[ $lang ] ) ? $privacy_urls[ $lang ] : ( isset( $privacy_urls['en'] ) ? $privacy_urls['en'] : '' );
 
 		$config = array(
-			'lang'          => $lang,
-			'texts'         => $texts,
-			'privacyUrl'    => $privacy_url,
-			'revision'      => (int) $settings['config_version'],
-			'durationDays'  => (int) $settings['consent_duration_days'],
-			'cookieName'    => 'czcc_consent',
-			'gui'           => array(
+			'lang'         => $lang,
+			'texts'        => $texts,
+			'privacyUrl'   => $privacy_url,
+			'revision'     => (int) $settings['config_version'],
+			'durationDays' => (int) $settings['consent_duration_days'],
+			'cookieName'   => 'czcc_consent',
+			'gui'          => array(
 				'layout'      => $settings['banner_layout'],
 				'position'    => $settings['banner_position'],
 				'prefLayout'  => $settings['preferences_layout'],
 				'equalWeight' => ! empty( $settings['equal_weight_buttons'] ),
 				'flip'        => ! empty( $settings['flip_buttons'] ),
 			),
-			'theme'         => isset( $settings['banner_theme'] ) ? $settings['banner_theme'] : 'light',
-			'showReject'    => ! empty( $settings['show_reject_button'] ),
-			'pageBlock'     => ! empty( $settings['disable_page_interaction'] ),
-			'hideFromBots'  => ! empty( $settings['hide_from_bots'] ),
-			'categories'    => self::categories_config( $lang ),
-			'gcmMap'        => CZCC_Service_Registry::gcm_map(),
-			'gcmDefaults'   => self::default_gcm_state(),
-			'funcDefault'   => $settings['functionality_default'],
-			'iframe'        => array(
-				'services'        => self::iframe_services_config(),
-				'loadThumbnails'  => ! empty( $settings['load_thumbnails'] ),
-				'texts'           => array(
+			'theme'        => isset( $settings['banner_theme'] ) ? $settings['banner_theme'] : 'light',
+			'showReject'   => ! empty( $settings['show_reject_button'] ),
+			'pageBlock'    => ! empty( $settings['disable_page_interaction'] ),
+			'hideFromBots' => ! empty( $settings['hide_from_bots'] ),
+			'categories'   => self::categories_config( $lang ),
+			'gcmMap'       => CZCC_Service_Registry::gcm_map(),
+			'gcmDefaults'  => self::default_gcm_state(),
+			'funcDefault'  => $settings['functionality_default'],
+			'iframe'       => array(
+				'services'       => self::iframe_services_config(),
+				'loadThumbnails' => ! empty( $settings['load_thumbnails'] ),
+				'texts'          => array(
 					'notice'     => isset( $texts['iframe_notice'] ) ? $texts['iframe_notice'] : '',
 					'loadBtn'    => isset( $texts['iframe_load_btn'] ) ? $texts['iframe_load_btn'] : '',
 					'loadAllBtn' => isset( $texts['iframe_load_all_btn'] ) ? $texts['iframe_load_all_btn'] : '',
 				),
 			),
-			'rest'          => array(
+			'rest'         => array(
 				'url'   => esc_url_raw( rest_url( 'czcc/v1/consent' ) ),
 				'nonce' => is_user_logged_in() ? wp_create_nonce( 'wp_rest' ) : null,
 			),
-			'debug'         => ! empty( $settings['debug'] ),
+			'debug'        => ! empty( $settings['debug'] ),
 		);
 
 		/**
@@ -433,6 +480,11 @@ JS;
 				'thumbnail' => 'https://i3.ytimg.com/vi/{data-id}/hqdefault.jpg',
 				'allow'     => 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen;',
 			),
+			'vimeo'           => array(
+				'embedUrl'  => 'https://player.vimeo.com/video/{data-id}',
+				'thumbnail' => null,
+				'allow'     => 'encrypted-media; picture-in-picture; fullscreen;',
+			),
 			'google-maps'     => array(
 				// {data-id} is the path+query after "/maps" (e.g.
 				// "/embed?pb=..." or "?q=...&output=embed"); legacy bare
@@ -458,7 +510,10 @@ JS;
 			if ( empty( $service['enabled'] ) || empty( $service['iframe'] ) ) {
 				continue;
 			}
-			$rule = isset( $rules[ $slug ] ) ? $rules[ $slug ] : array( 'enabled' => true, 'category' => $service['category'] );
+			$rule = isset( $rules[ $slug ] ) ? $rules[ $slug ] : array(
+				'enabled'  => true,
+				'category' => $service['category'],
+			);
 			if ( empty( $rule['enabled'] ) ) {
 				continue;
 			}
@@ -506,6 +561,10 @@ JS;
 			return $content;
 		}
 
+		if ( self::is_builder_context() ) {
+			return $content;
+		}
+
 		$services = self::iframe_services_config();
 		if ( ! $services ) {
 			return $content;
@@ -534,34 +593,46 @@ JS;
 		}
 		$src = html_entity_decode( $src_match[1], ENT_QUOTES );
 
-		// YouTube.
-		if ( isset( $services['youtube'] ) && preg_match( '#^https?://(?:www\.)?youtube(?:-nocookie)?\.com/embed/([A-Za-z0-9_-]{6,20})#i', $src, $m ) ) {
-			return self::placeholder_div( 'youtube', $m[1] );
+		// Keep the original iframe title for assistive technology.
+		$title = '';
+		if ( preg_match( '#\btitle=(["\'])(.*?)\1#is', $iframe, $title_match ) ) {
+			$title = html_entity_decode( $title_match[2], ENT_QUOTES );
+		}
+
+		// YouTube. The query string (start, list, rel, ...) is carried over
+		// via data-params, which also makes embed/videoseries?list=... work.
+		if ( isset( $services['youtube'] ) && preg_match( '#^https?://(?:www\.)?youtube(?:-nocookie)?\.com/embed/([A-Za-z0-9_-]{6,20})(?:\?([^\#]*))?#i', $src, $m ) ) {
+			return self::placeholder_div( 'youtube', $m[1], isset( $m[2] ) ? $m[2] : '', $title );
+		}
+
+		// Vimeo. The query string carries the "h" hash of unlisted videos.
+		if ( isset( $services['vimeo'] ) && preg_match( '#^https?://player\.vimeo\.com/video/([0-9]+)(?:\?([^\#]*))?#i', $src, $m ) ) {
+			return self::placeholder_div( 'vimeo', $m[1], isset( $m[2] ) ? $m[2] : '', $title );
 		}
 
 		// Google Maps. The data-id carries everything after "/maps", so one
 		// embed template (https://www.google.com/maps{data-id}) covers:
-		//  - new style:      google.com/maps/embed?pb=!1m18!...
-		//  - Embed API:      google.com/maps/embed/v1/place?key=...&q=...
-		//  - old style:      maps.google.com/maps?q=...&output=embed
-		//    (used e.g. by the Bricks builder Map element without API key)
+		// - new style:      google.com/maps/embed?pb=!1m18!...
+		// - Embed API:      google.com/maps/embed/v1/place?key=...&q=...
+		// - old style:      maps.google.com/maps?q=...&output=embed
+		// (used e.g. by the Bricks builder Map element without API key).
 		if ( isset( $services['google-maps'] ) && preg_match( '#^https?://(?:www\.|maps\.)?google\.[a-z.]{2,6}/maps(/embed[^\s"\']*|\?[^\s"\']*)$#i', $src, $m ) ) {
 			$data_id = $m[1];
 			// A bare /maps?query URL is an embed only with output=embed.
 			if ( 0 === strpos( $data_id, '?' ) && false === stripos( $data_id, 'output=embed' ) ) {
 				return $iframe;
 			}
-			return self::placeholder_div( 'google-maps', $data_id );
+			return self::placeholder_div( 'google-maps', $data_id, '', $title );
 		}
 
 		// Instagram.
 		if ( isset( $services['instagram-embed'] ) && preg_match( '#^https?://(?:www\.)?instagram\.com/p/([A-Za-z0-9_-]+)/embed#i', $src, $m ) ) {
-			return self::placeholder_div( 'instagram-embed', $m[1] );
+			return self::placeholder_div( 'instagram-embed', $m[1], '', $title );
 		}
 
 		// Facebook plugins (post.php, video.php, page.php, ... incl. query).
 		if ( isset( $services['facebook-embed'] ) && preg_match( '#^https?://(?:www\.)?facebook\.com/plugins/([a-z_]+\.php\?.+)$#i', $src, $m ) ) {
-			return self::placeholder_div( 'facebook-embed', $m[1] );
+			return self::placeholder_div( 'facebook-embed', $m[1], '', $title );
 		}
 
 		return $iframe;
@@ -572,14 +643,22 @@ JS;
 	 *
 	 * @param string $service Service slug.
 	 * @param string $data_id Service data id.
+	 * @param string $params  Optional query string appended to the embed URL.
+	 * @param string $title   Optional iframe title.
 	 * @return string
 	 */
-	private static function placeholder_div( $service, $data_id ) {
-		return sprintf(
-			'<div data-service="%s" data-id="%s" data-autoscale></div>',
-			esc_attr( $service ),
-			esc_attr( $data_id )
-		);
+	private static function placeholder_div( $service, $data_id, $params = '', $title = '' ) {
+		$attributes = sprintf( 'data-service="%s" data-id="%s"', esc_attr( $service ), esc_attr( $data_id ) );
+
+		$params = ltrim( (string) $params, '?&' );
+		if ( '' !== $params ) {
+			$attributes .= sprintf( ' data-params="%s"', esc_attr( $params ) );
+		}
+		if ( '' !== $title ) {
+			$attributes .= sprintf( ' data-title="%s"', esc_attr( $title ) );
+		}
+
+		return '<div ' . $attributes . ' data-autoscale></div>';
 	}
 
 	/**

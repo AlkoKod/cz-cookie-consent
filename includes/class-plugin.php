@@ -43,11 +43,18 @@ class CZCC_Plugin {
 
 		add_action( 'rest_api_init', array( 'CZCC_REST_Controller', 'register_routes' ) );
 
+		CZCC_Updater::init();
+
 		add_action( CZCC_Activator::CRON_HOOK, array( 'CZCC_Activator', 'daily_maintenance' ) );
 
 		if ( is_admin() ) {
 			CZCC_Admin::init();
-		} else {
+		}
+
+		// admin-ajax.php counts as "admin" but renders frontend content
+		// (load more, AJAX filters, popups), so the shortcode and the iframe
+		// wrapping must be available there too.
+		if ( ! is_admin() || wp_doing_ajax() ) {
 			CZCC_Frontend::init();
 		}
 	}

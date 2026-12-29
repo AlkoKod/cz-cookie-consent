@@ -49,6 +49,18 @@ class CZCC_Consent_Repository {
 	}
 
 	/**
+	 * Whether an address is a public one. A private, loopback or reserved
+	 * REMOTE_ADDR on a live site means PHP sits behind a reverse proxy that
+	 * does not pass the real client IP.
+	 *
+	 * @param string $ip IP address.
+	 * @return bool
+	 */
+	public static function ip_is_public( $ip ) {
+		return false !== filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE );
+	}
+
+	/**
 	 * Inserts one consent record.
 	 *
 	 * @param array $data {
@@ -123,8 +135,10 @@ class CZCC_Consent_Repository {
 	 * Queries consent records.
 	 *
 	 * @param array $args {
+	 *     Query arguments.
+	 *
 	 *     @type int|null $blog_id  Blog scope; null = all blogs (network admin).
-	 *     @type string   $search   consent_uuid search.
+	 *     @type string   $search   Search term matched against consent_uuid.
 	 *     @type string   $source   Source filter.
 	 *     @type int      $per_page Rows per page.
 	 *     @type int      $paged    Page number (1-based).
@@ -166,7 +180,7 @@ class CZCC_Consent_Repository {
 		$per_page  = max( 1, min( 500, (int) $args['per_page'] ) );
 		$offset    = ( max( 1, (int) $args['paged'] ) - 1 ) * $per_page;
 
-		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery -- table name is internal, all values go through prepare().
 		$total_sql = "SELECT COUNT(*) FROM {$table} WHERE {$where_sql}";
 		$total     = (int) $wpdb->get_var( $params ? $wpdb->prepare( $total_sql, $params ) : $total_sql );
 
@@ -237,17 +251,34 @@ class CZCC_Consent_Repository {
 		header( 'Content-Type: text/csv; charset=utf-8' );
 		header( 'Content-Disposition: attachment; filename=consent-log-' . gmdate( 'Ymd-His' ) . '.csv' );
 
+		// phpcs:disable WordPress.WP.AlternativeFunctions -- streaming to php://output, WP_Filesystem does not apply.
 		$out = fopen( 'php://output', 'w' );
 		// UTF-8 BOM so Excel opens the file correctly.
 		fwrite( $out, "\xEF\xBB\xBF" );
 
 		$headers = array(
-			'id', 'blog_id', 'consent_uuid', 'user_id', 'ip_hash', 'ua_hash', 'categories', 'services',
-			'ad_storage', 'analytics_storage', 'ad_user_data', 'ad_personalization',
-			'functionality_storage', 'personalization_storage', 'security_storage',
-			'language', 'config_version', 'source', 'created_at', 'expires_at',
+			'id',
+			'blog_id',
+			'consent_uuid',
+			'user_id',
+			'ip_hash',
+			'ua_hash',
+			'categories',
+			'services',
+			'ad_storage',
+			'analytics_storage',
+			'ad_user_data',
+			'ad_personalization',
+			'functionality_storage',
+			'personalization_storage',
+			'security_storage',
+			'language',
+			'config_version',
+			'source',
+			'created_at',
+			'expires_at',
 		);
-		fputcsv( $out, $headers );
+		fputcsv( $out, $headers, ',', '"', '\\' );
 
 		$last_id = 0;
 		do {
@@ -284,12 +315,15 @@ class CZCC_Consent_Repository {
 						$row['source'],
 						$row['created_at'],
 						$row['expires_at'],
-					)
+					),
+					',',
+					'"',
+					'\\'
 				);
 			}
 		} while ( ! empty( $rows ) );
 
-		fclose( $out );
+		fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- php://output stream.
 	}
 
 	/**
