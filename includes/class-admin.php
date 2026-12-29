@@ -74,7 +74,40 @@ class CZCC_Admin {
 		}
 		wp_enqueue_style( 'wp-color-picker' );
 		wp_enqueue_style( 'czcc-admin', CZCC_PLUGIN_URL . 'assets/css/admin.css', array(), CZCC_VERSION );
-		wp_enqueue_script( 'czcc-admin', CZCC_PLUGIN_URL . 'assets/js/admin.js', array( 'jquery', 'wp-color-picker' ), CZCC_VERSION, true );
+		wp_enqueue_script( 'wp-color-picker' );
+		wp_add_inline_script( 'wp-color-picker', self::inline_script() );
+	}
+
+	/**
+	 * Small admin helpers, printed inline after the color picker script.
+	 *
+	 * Kept inline on purpose: the former standalone assets/js/admin.js (a
+	 * few lines of DOM glue) was misclassified by Microsoft Defender's
+	 * machine-learning heuristic, which blocked downloads of the plugin zip.
+	 *
+	 * @return string
+	 */
+	private static function inline_script() {
+		return <<<'JS'
+jQuery( function ( $ ) {
+	// Confirmation for destructive actions.
+	$( document ).on( 'click', '.czcc-confirm', function () {
+		return window.confirm( $( this ).attr( 'data-confirm' ) || 'Are you sure?' );
+	} );
+
+	// WP color pickers on the Design tab.
+	if ( $.fn.wpColorPicker ) {
+		$( '.czcc-color-field' ).wpColorPicker();
+	}
+
+	// Highlight the selected network-mode card.
+	$( document ).on( 'change', 'input[name="czcc_network_mode"]', function () {
+		$( '.czcc-mode-option' ).each( function () {
+			$( this ).toggleClass( 'is-active', $( this ).find( 'input[name="czcc_network_mode"]' ).is( ':checked' ) );
+		} );
+	} );
+} );
+JS;
 	}
 
 	// ---- admin-post handlers. ----

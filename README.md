@@ -41,7 +41,7 @@ cz-cookie-consent/
     class-i18n.php               – textdomain + výchozí texty cs/en
   assets/
     js/frontend.js               – integrace CookieConsent+iframemanager+GCM
-    js/admin.js, css/…           – admin drobnosti
+    css/…                        – styly adminu a banneru (admin JS je inline v class-admin.php)
     vendor/cookieconsent/        – CookieConsent 3.1.0 (bundlované)
     vendor/iframemanager/        – iframemanager 1.3.0 (bundlované)
   languages/                     – .pot šablona
