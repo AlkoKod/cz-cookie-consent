@@ -4,7 +4,7 @@ Tags: cookie consent, gdpr, google consent mode, gtm, multisite
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,6 +48,9 @@ Yes. The plugin manages Consent Mode and the dataLayer regardless of how GTM is 
 In a custom global table (base_prefix + czcc_consents) with a blog_id column. IP addresses and user agents are stored only as salted SHA-256 hashes.
 
 == Changelog ==
+
+= 1.5.1 =
+* Fix: Microsoft Defender flagged assets/js/admin.js (a few lines of admin UI glue, unchanged since 1.4.2) as Trojan:Script/Wacatac.H!ml, a machine-learning false positive that blocked downloading the plugin zip on Windows. The helpers are now printed inline; the standalone file is gone.
 
 = 1.5.0 =
 * New: updates from GitHub Releases. New versions appear on the regular WordPress update screen (Update URI header + built-in updater). Sites running 1.4.x need one last manual update to 1.5.0.
