@@ -30,7 +30,7 @@ define( 'CZCC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CZCC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
 // Bundled library versions (assets/vendor).
-define( 'CZCC_COOKIECONSENT_VERSION', '3.1.0' );
+define( 'CZCC_COOKIECONSENT_VERSION', '3.3.1' );
 define( 'CZCC_IFRAMEMANAGER_VERSION', '1.3.0' );
 
 require_once CZCC_PLUGIN_DIR . 'includes/class-i18n.php';
