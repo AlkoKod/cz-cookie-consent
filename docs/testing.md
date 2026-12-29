@@ -77,6 +77,14 @@ Manuální checklist pro ověření pluginu. Testujte v anonymním okně; stav c
 | U3 | Release bez přiloženého ZIPu | Nainstaluje se zdrojový archiv, složka se přejmenuje, plugin zůstane aktivní |
 | U4 | GitHub API nedostupné | Žádná chyba v adminu; další pokus za hodinu |
 
+## E3. Design
+
+| # | Scénář | Očekávání |
+|---|---|---|
+| X1 | Font „Inherit from website" | Lišta, modal i iframe placeholdery mají stejné písmo jako `body` webu |
+| X2 | Font „Custom" s vlastním zásobníkem písem | Lišta, modal i placeholdery používají zadané písmo |
+| X3 | Font „Library default" | Systémové písmo knihovny |
+
 ## F. Multisite
 
 | # | Scénář | Očekávání |

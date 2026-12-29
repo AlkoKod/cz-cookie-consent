@@ -315,18 +315,25 @@ JS;
 			}
 		}
 
+		// Font. "body div[data-service]" covers the iframe placeholders; the
+		// extra "body" outranks iframemanager's own rule, which loads later.
+		$font_css  = '';
 		$font_mode = isset( $settings['font_mode'] ) ? $settings['font_mode'] : 'default';
 		if ( 'inherit' === $font_mode ) {
-			$rules[] = '--cc-font-family:inherit';
+			// The property is set directly on purpose: "--cc-font-family:inherit"
+			// does not work, because on a custom property "inherit" is the
+			// CSS-wide keyword (take the variable's value from the parent, i.e.
+			// the library's system font stack), not a font-family value.
+			$font_css = '#cc-main,body div[data-service]{font-family:inherit}';
 		} elseif ( 'custom' === $font_mode && '' !== trim( (string) $settings['font_custom'] ) ) {
-			$rules[] = '--cc-font-family:' . trim( (string) $settings['font_custom'] );
+			$font     = trim( (string) $settings['font_custom'] );
+			$rules[]  = '--cc-font-family:' . $font;
+			$font_css = 'body div[data-service]{font-family:' . $font . '}';
 		}
 
-		if ( ! $rules ) {
-			return '';
-		}
+		$css = $rules ? '#cc-main,.cc--darkmode #cc-main{' . implode( ';', $rules ) . '}' : '';
 
-		return '#cc-main,.cc--darkmode #cc-main{' . implode( ';', $rules ) . '}';
+		return $css . $font_css;
 	}
 
 	/**
