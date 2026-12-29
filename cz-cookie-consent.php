@@ -9,8 +9,9 @@
  * @wordpress-plugin
  * Plugin Name:       PunkCookies – Cookies Consent Manager
  * Plugin URI:        https://github.com/AlkoKod/cz-cookie-consent
+ * Update URI:        https://github.com/AlkoKod/cz-cookie-consent
  * Description:       Cookie consent banner s Google Consent Mode v2, logováním souhlasů, podporou multisite a kompatibilitou s GTM4WP. Postaveno na knihovnách Orestbida CookieConsent v3 a iframemanager.
- * Version:           1.4.3
+ * Version:           1.5.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Aleš Sýkora / Punkweb.cz
@@ -23,7 +24,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'CZCC_VERSION', '1.4.3' );
+define( 'CZCC_VERSION', '1.5.0' );
 define( 'CZCC_DB_VERSION', '1' );
 define( 'CZCC_PLUGIN_FILE', __FILE__ );
 define( 'CZCC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
@@ -42,6 +43,7 @@ require_once CZCC_PLUGIN_DIR . 'includes/class-rest-controller.php';
 require_once CZCC_PLUGIN_DIR . 'includes/class-frontend.php';
 require_once CZCC_PLUGIN_DIR . 'includes/class-admin.php';
 require_once CZCC_PLUGIN_DIR . 'includes/class-activator.php';
+require_once CZCC_PLUGIN_DIR . 'includes/class-updater.php';
 require_once CZCC_PLUGIN_DIR . 'includes/class-plugin.php';
 
 register_activation_hook( __FILE__, array( 'CZCC_Activator', 'activate' ) );

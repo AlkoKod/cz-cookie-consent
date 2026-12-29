@@ -31,7 +31,10 @@ Manuální checklist pro ověření pluginu. Testujte v anonymním okně; stav c
 | C3 | IP/UA | V DB jen 64znakové hashe, nikdy surová hodnota |
 | C4 | POST s neznámou kategorií/službou | Neznámé hodnoty se zahodí (nezapisují se) |
 | C5 | POST s nevalidním `gcm` | HTTP 400 |
-| C6 | 21+ POSTů z jedné IP za 10 min | HTTP 429 |
+| C6 | 21+ POSTů se stejným `uuid` z jedné IP za 10 min | HTTP 429 |
+| C6b | 30 POSTů s různými `uuid` z jedné IP | Všechny HTTP 201 (limit na IP je 300 / 10 min) |
+| C6c | Přihlášený uživatel, v `CZCC_CFG.rest.nonce` neplatný nonce | První POST 403, frontend hned pošle druhý bez nonce → 201, záznam bez `user_id` |
+| C6d | Tools & debug na webu za proxy bez předání IP | Řádek „Client IP detection" ukazuje varování |
 | C7 | CSV export | Stáhne se CSV s BOM, otevře se korektně v Excelu |
 | C8 | Delete expired / Delete all | Smaže odpovídající záznamy, jen pro `manage_options`, s nonce |
 
@@ -49,6 +52,12 @@ Manuální checklist pro ověření pluginu. Testujte v anonymním okně; stav c
 | D8 | Bricks element Map bez API klíče (starý styl `maps.google.com/maps?…&output=embed`) | Iframe je nahrazen placeholderem (filtr `bricks/frontend/render_element`); po souhlasu s functional se mapa načte na stejné adrese |
 | D9 | Ruční markup s holou pb hodnotou v `data-id` (v1.3.0 formát) | Frontend JS ho znormalizuje na `/embed?pb=…`, mapa funguje beze změny markupu |
 | D10 | Běžný odkaz `google.com/maps?q=…` bez `output=embed` v iframe | NEobaluje se (není to embed) |
+| D11 | YouTube embed s `?start=30&rel=0` | Placeholder má `data-params="start=30&rel=0"`; po souhlasu se video načte s parametry |
+| D12 | YouTube playlist `embed/videoseries?list=…` | Po souhlasu se načte playlist |
+| D13 | Vimeo embed (`player.vimeo.com/video/ID?h=…`) | Placeholder služby `vimeo`; odblokuje kategorie functional (výchozí) |
+| D14 | Iframe s atributem `title` | Placeholder má `data-title`, načtený iframe má stejný `title` |
+| D15 | Obsah s iframe / shortcodem `[czcc_preferences]` vrácený přes `admin-ajax.php` | Iframe je obalen, shortcode vyrenderován |
+| D16 | Otevřít stránku v Bricks builderu / Customizeru | Banner se nenačte, iframy zůstávají neobalené |
 
 ## E. GTM4WP
 
@@ -58,6 +67,15 @@ Manuální checklist pro ověření pluginu. Testujte v anonymním okně; stav c
 | E2 | GTM4WP 1.x aktivní, jeho consent integrace zapnutá | Jeho default blok obsahuje stejné hodnoty jako náš (filtr `gtm4wp_overwrite_consent_mode_flag`) |
 | E3 | GTM4WP neaktivní | Plugin funguje, žádné JS chyby; GCM příkazy čekají v dataLayer |
 | E4 | Tag Assistant | Consent default PŘED Container Loaded; po souhlasu Consent update |
+
+## E2. Aktualizace z GitHubu
+
+| # | Scénář | Očekávání |
+|---|---|---|
+| U1 | Na GitHubu je release s vyšší verzí a přiloženým ZIPem | Nástěnka → Aktualizace nabídne novou verzi; „Zobrazit podrobnosti" ukáže poznámky k releasu |
+| U2 | Aktualizovat | Plugin zůstane aktivní ve složce `cz-cookie-consent`, nastavení i log beze změny |
+| U3 | Release bez přiloženého ZIPu | Nainstaluje se zdrojový archiv, složka se přejmenuje, plugin zůstane aktivní |
+| U4 | GitHub API nedostupné | Žádná chyba v adminu; další pokus za hodinu |
 
 ## F. Multisite
 
@@ -73,7 +91,7 @@ Manuální checklist pro ověření pluginu. Testujte v anonymním okně; stav c
 
 | # | Scénář | Očekávání |
 |---|---|---|
-| G1 | Web v češtině | Banner česky (výchozí texty) |
+| G1 | Web v češtině | Banner česky (výchozí texty); počítadla služeb „1 služba / 2 služby / 7 služeb" |
 | G2 | Přepnout locale na en_US (nebo WPML/Polylang stránku) | Banner anglicky |
 | G3 | Přidat jazyk „de" v adminu, přeložit | Na de stránkách se použijí de texty |
 | G4 | Neexistující jazyk | Fallback na en |

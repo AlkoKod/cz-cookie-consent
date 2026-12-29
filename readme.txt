@@ -2,9 +2,9 @@
 Contributors: innovativebusiness
 Tags: cookie consent, gdpr, google consent mode, gtm, multisite
 Requires at least: 6.0
-Tested up to: 6.8
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.3
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,8 +21,9 @@ PunkCookies is a cookie consent plugin built on the Orestbida CookieConsent v3 a
 * All marketing/analytics tags are managed in Google Tag Manager; the plugin only manages consent state, dataLayer events and iframe blocking.
 * Consent logging into a custom database table (works on multisite with a single global table scoped by blog_id). No raw IP addresses are stored - only salted hashes.
 * Categories: necessary (always on), functional, preferences, analytics, marketing.
-* Built-in service database: Google (GTM, GA4, Ads, Conversion Linker, Fonts, YouTube, Maps, reCAPTCHA), Meta (Pixel, Ads, Facebook/Instagram embeds), Seznam.cz (Sklik, retargeting, Zbozi.cz), LinkedIn, TikTok, Hotjar, Microsoft Clarity, Heureka.
-* Iframe blocking with placeholders (YouTube, Google Maps, Facebook, Instagram) including automatic wrapping of embeds in content.
+* Built-in service database: Google (GTM, GA4, Ads, Conversion Linker, Fonts, YouTube, Maps, reCAPTCHA), Vimeo, Meta (Pixel, Ads, Facebook/Instagram embeds), Seznam.cz (Sklik, retargeting, Zbozi.cz), LinkedIn, TikTok, Hotjar, Microsoft Clarity, Heureka.
+* Iframe blocking with placeholders (YouTube, Vimeo, Google Maps, Facebook, Instagram) including automatic wrapping of embeds in content.
+* Updates straight from GitHub Releases through the regular WordPress update screen.
 * Multilingual texts editable in admin (Czech + English shipped, more languages can be added; WPML/Polylang compatible via locale).
 * Consent log admin with filtering, CSV export and purging; network-wide log on multisite.
 * REST endpoint with strict validation and rate limiting.
@@ -47,6 +48,21 @@ Yes. The plugin manages Consent Mode and the dataLayer regardless of how GTM is 
 In a custom global table (base_prefix + czcc_consents) with a blog_id column. IP addresses and user agents are stored only as salted SHA-256 hashes.
 
 == Changelog ==
+
+= 1.5.0 =
+* New: updates from GitHub Releases. New versions appear on the regular WordPress update screen (Update URI header + built-in updater). Sites running 1.4.x need one last manual update to 1.5.0.
+* New: Vimeo iframe service (category "functional" by default). Note: Vimeo embeds are now blocked until consent on existing sites too; disable the rule under Iframe blocking if you do not want that.
+* New: Tools tab warns when PHP receives visitors from a private/local address (reverse proxy not passing the real IP).
+* New: service counter label in the preferences modal is translatable (text key service_counter), with an optional third plural form for 5+ ("služba|služby|služeb").
+* Fix: consent records were dropped (HTTP 429) when many visitors shared one IP address (reverse proxy, office or carrier NAT). The rate limit is now 20 requests / 10 min per visitor (IP + consent id) plus 300 / 10 min per IP (filter czcc_rate_limit_ip_max), with a fixed window instead of one that restarted on every request.
+* Fix: YouTube embeds lost their query string (start time, rel, playlist); embed/videoseries?list=... playlists were broken. Parameters are now passed via data-params and the iframe title via data-title.
+* Fix: the [czcc_preferences] shortcode and iframe wrapping did not work in content rendered through admin-ajax.php.
+* Fix: the banner and iframe placeholders no longer load inside page builder canvases (Bricks, Elementor, Oxygen, Beaver Builder, Divi, Breakdance) and the Customizer preview (filter czcc_is_builder_context).
+* Fix: a malformed consent cookie could stop the head script before the cookie_consent_default dataLayer event.
+* Fix: logged-in users on cached pages (stale REST nonce, HTTP 403) were not logged; the request is retried anonymously.
+* Fix: PHP 8.4+ deprecation notice in the CSV export (fputcsv without the escape argument).
+* Updated: Orestbida CookieConsent 3.1.0 -> 3.3.1.
+* Dev: PHPCS ruleset (WordPress Coding Standards + PHPCompatibilityWP), code style cleanup, CI and release workflows, regenerated .pot template.
 
 = 1.4.3 =
 * Align author attribution with PunkAds: Aleš Sýkora / Punkweb.cz.

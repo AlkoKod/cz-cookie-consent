@@ -37,8 +37,5 @@
 		</properties>
 	</rule>
 
-	<rule ref="PHPCompatibility">
-		<!-- PHP 8.6 also trims form feeds by default; harmless for every trim() call here. -->
-		<exclude name="PHPCompatibility.ParameterValues.NewTrimCharactersDefault"/>
-	</rule>
+	<rule ref="PHPCompatibilityWP"/>
 </ruleset>

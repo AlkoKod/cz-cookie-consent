@@ -43,6 +43,8 @@ class CZCC_Plugin {
 
 		add_action( 'rest_api_init', array( 'CZCC_REST_Controller', 'register_routes' ) );
 
+		CZCC_Updater::init();
+
 		add_action( CZCC_Activator::CRON_HOOK, array( 'CZCC_Activator', 'daily_maintenance' ) );
 
 		if ( is_admin() ) {

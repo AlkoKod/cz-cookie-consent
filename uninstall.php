@@ -12,6 +12,9 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
 require_once __DIR__ . '/includes/class-db.php';
 
+// Cached GitHub release lookup of the updater (not user data, always removed).
+delete_site_transient( 'czcc_github_release' );
+
 /**
  * Removes per-site options and consent rows if the site opted in.
  *
