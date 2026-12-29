@@ -13,7 +13,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * i18n helper.
+ * Internationalization helper.
  */
 class CZCC_I18n {
 

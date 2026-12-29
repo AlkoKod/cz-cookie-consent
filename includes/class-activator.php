@@ -17,11 +17,9 @@ class CZCC_Activator {
 	const CRON_HOOK = 'czcc_daily_maintenance';
 
 	/**
-	 * Plugin activation.
-	 *
-	 * @param bool $network_wide Whether activated network-wide.
+	 * Plugin activation (same steps for per-site and network-wide activation).
 	 */
-	public static function activate( $network_wide ) {
+	public static function activate() {
 		CZCC_DB::install();
 
 		if ( ! wp_next_scheduled( self::CRON_HOOK ) ) {

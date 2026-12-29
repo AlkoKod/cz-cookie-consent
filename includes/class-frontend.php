@@ -296,41 +296,41 @@ JS;
 		$privacy_url  = isset( $privacy_urls[ $lang ] ) ? $privacy_urls[ $lang ] : ( isset( $privacy_urls['en'] ) ? $privacy_urls['en'] : '' );
 
 		$config = array(
-			'lang'          => $lang,
-			'texts'         => $texts,
-			'privacyUrl'    => $privacy_url,
-			'revision'      => (int) $settings['config_version'],
-			'durationDays'  => (int) $settings['consent_duration_days'],
-			'cookieName'    => 'czcc_consent',
-			'gui'           => array(
+			'lang'         => $lang,
+			'texts'        => $texts,
+			'privacyUrl'   => $privacy_url,
+			'revision'     => (int) $settings['config_version'],
+			'durationDays' => (int) $settings['consent_duration_days'],
+			'cookieName'   => 'czcc_consent',
+			'gui'          => array(
 				'layout'      => $settings['banner_layout'],
 				'position'    => $settings['banner_position'],
 				'prefLayout'  => $settings['preferences_layout'],
 				'equalWeight' => ! empty( $settings['equal_weight_buttons'] ),
 				'flip'        => ! empty( $settings['flip_buttons'] ),
 			),
-			'theme'         => isset( $settings['banner_theme'] ) ? $settings['banner_theme'] : 'light',
-			'showReject'    => ! empty( $settings['show_reject_button'] ),
-			'pageBlock'     => ! empty( $settings['disable_page_interaction'] ),
-			'hideFromBots'  => ! empty( $settings['hide_from_bots'] ),
-			'categories'    => self::categories_config( $lang ),
-			'gcmMap'        => CZCC_Service_Registry::gcm_map(),
-			'gcmDefaults'   => self::default_gcm_state(),
-			'funcDefault'   => $settings['functionality_default'],
-			'iframe'        => array(
-				'services'        => self::iframe_services_config(),
-				'loadThumbnails'  => ! empty( $settings['load_thumbnails'] ),
-				'texts'           => array(
+			'theme'        => isset( $settings['banner_theme'] ) ? $settings['banner_theme'] : 'light',
+			'showReject'   => ! empty( $settings['show_reject_button'] ),
+			'pageBlock'    => ! empty( $settings['disable_page_interaction'] ),
+			'hideFromBots' => ! empty( $settings['hide_from_bots'] ),
+			'categories'   => self::categories_config( $lang ),
+			'gcmMap'       => CZCC_Service_Registry::gcm_map(),
+			'gcmDefaults'  => self::default_gcm_state(),
+			'funcDefault'  => $settings['functionality_default'],
+			'iframe'       => array(
+				'services'       => self::iframe_services_config(),
+				'loadThumbnails' => ! empty( $settings['load_thumbnails'] ),
+				'texts'          => array(
 					'notice'     => isset( $texts['iframe_notice'] ) ? $texts['iframe_notice'] : '',
 					'loadBtn'    => isset( $texts['iframe_load_btn'] ) ? $texts['iframe_load_btn'] : '',
 					'loadAllBtn' => isset( $texts['iframe_load_all_btn'] ) ? $texts['iframe_load_all_btn'] : '',
 				),
 			),
-			'rest'          => array(
+			'rest'         => array(
 				'url'   => esc_url_raw( rest_url( 'czcc/v1/consent' ) ),
 				'nonce' => is_user_logged_in() ? wp_create_nonce( 'wp_rest' ) : null,
 			),
-			'debug'         => ! empty( $settings['debug'] ),
+			'debug'        => ! empty( $settings['debug'] ),
 		);
 
 		/**
@@ -458,7 +458,10 @@ JS;
 			if ( empty( $service['enabled'] ) || empty( $service['iframe'] ) ) {
 				continue;
 			}
-			$rule = isset( $rules[ $slug ] ) ? $rules[ $slug ] : array( 'enabled' => true, 'category' => $service['category'] );
+			$rule = isset( $rules[ $slug ] ) ? $rules[ $slug ] : array(
+				'enabled'  => true,
+				'category' => $service['category'],
+			);
 			if ( empty( $rule['enabled'] ) ) {
 				continue;
 			}
@@ -541,10 +544,10 @@ JS;
 
 		// Google Maps. The data-id carries everything after "/maps", so one
 		// embed template (https://www.google.com/maps{data-id}) covers:
-		//  - new style:      google.com/maps/embed?pb=!1m18!...
-		//  - Embed API:      google.com/maps/embed/v1/place?key=...&q=...
-		//  - old style:      maps.google.com/maps?q=...&output=embed
-		//    (used e.g. by the Bricks builder Map element without API key)
+		// - new style:      google.com/maps/embed?pb=!1m18!...
+		// - Embed API:      google.com/maps/embed/v1/place?key=...&q=...
+		// - old style:      maps.google.com/maps?q=...&output=embed
+		// (used e.g. by the Bricks builder Map element without API key).
 		if ( isset( $services['google-maps'] ) && preg_match( '#^https?://(?:www\.|maps\.)?google\.[a-z.]{2,6}/maps(/embed[^\s"\']*|\?[^\s"\']*)$#i', $src, $m ) ) {
 			$data_id = $m[1];
 			// A bare /maps?query URL is an embed only with output=embed.

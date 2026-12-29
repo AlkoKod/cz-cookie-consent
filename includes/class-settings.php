@@ -307,11 +307,11 @@ class CZCC_Settings {
 		$clean['wait_for_update']       = isset( $input['wait_for_update'] ) ? max( 0, min( 10000, (int) $input['wait_for_update'] ) ) : $defaults['wait_for_update'];
 		$clean['auto_purge_days']       = isset( $input['auto_purge_days'] ) ? max( 0, min( 3650, (int) $input['auto_purge_days'] ) ) : 0;
 
-		$layouts                 = array( 'box', 'box inline', 'box wide', 'cloud', 'cloud inline', 'bar', 'bar inline' );
-		$positions               = array( 'bottom left', 'bottom center', 'bottom right', 'middle left', 'middle center', 'middle right', 'top left', 'top center', 'top right' );
-		$pref_layouts            = array( 'box', 'bar', 'bar wide' );
-		$clean['banner_layout']  = ( isset( $input['banner_layout'] ) && in_array( $input['banner_layout'], $layouts, true ) ) ? $input['banner_layout'] : $defaults['banner_layout'];
-		$clean['banner_position'] = ( isset( $input['banner_position'] ) && in_array( $input['banner_position'], $positions, true ) ) ? $input['banner_position'] : $defaults['banner_position'];
+		$layouts                     = array( 'box', 'box inline', 'box wide', 'cloud', 'cloud inline', 'bar', 'bar inline' );
+		$positions                   = array( 'bottom left', 'bottom center', 'bottom right', 'middle left', 'middle center', 'middle right', 'top left', 'top center', 'top right' );
+		$pref_layouts                = array( 'box', 'bar', 'bar wide' );
+		$clean['banner_layout']      = ( isset( $input['banner_layout'] ) && in_array( $input['banner_layout'], $layouts, true ) ) ? $input['banner_layout'] : $defaults['banner_layout'];
+		$clean['banner_position']    = ( isset( $input['banner_position'] ) && in_array( $input['banner_position'], $positions, true ) ) ? $input['banner_position'] : $defaults['banner_position'];
 		$clean['preferences_layout'] = ( isset( $input['preferences_layout'] ) && in_array( $input['preferences_layout'], $pref_layouts, true ) ) ? $input['preferences_layout'] : $defaults['preferences_layout'];
 
 		// Design: theme, font, colors.
@@ -332,7 +332,7 @@ class CZCC_Settings {
 				if ( ! array_key_exists( $color_key, $input['colors'] ) ) {
 					continue;
 				}
-				$value = trim( (string) $input['colors'][ $color_key ] );
+				$value                         = trim( (string) $input['colors'][ $color_key ] );
 				$clean['colors'][ $color_key ] = self::sanitize_hex( $value );
 			}
 		}
@@ -391,7 +391,7 @@ class CZCC_Settings {
 				if ( '' === $slug || ! is_array( $rule ) ) {
 					continue;
 				}
-				$category = ( ! empty( $rule['category'] ) && in_array( $rule['category'], $all_categories, true ) ) ? $rule['category'] : 'marketing';
+				$category                       = ( ! empty( $rule['category'] ) && in_array( $rule['category'], $all_categories, true ) ) ? $rule['category'] : 'marketing';
 				$clean['iframe_rules'][ $slug ] = array(
 					'enabled'  => ! empty( $rule['enabled'] ),
 					'category' => $category,

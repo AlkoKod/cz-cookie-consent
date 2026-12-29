@@ -77,9 +77,7 @@ class CZCC_Admin {
 		wp_enqueue_script( 'czcc-admin', CZCC_PLUGIN_URL . 'assets/js/admin.js', array( 'jquery', 'wp-color-picker' ), CZCC_VERSION, true );
 	}
 
-	/* ------------------------------------------------------------------ *
-	 * admin-post handlers
-	 * ------------------------------------------------------------------ */
+	// ---- admin-post handlers. ----
 
 	/**
 	 * Saves settings (admin-post).
@@ -98,7 +96,16 @@ class CZCC_Admin {
 		CZCC_Settings::update( CZCC_Settings::sanitize( $input ) );
 
 		$tab = isset( $_POST['czcc_tab'] ) ? sanitize_key( wp_unslash( $_POST['czcc_tab'] ) ) : 'general';
-		wp_safe_redirect( add_query_arg( array( 'page' => 'czcc-settings', 'tab' => $tab, 'updated' => '1' ), admin_url( 'options-general.php' ) ) );
+		wp_safe_redirect(
+			add_query_arg(
+				array(
+					'page'    => 'czcc-settings',
+					'tab'     => $tab,
+					'updated' => '1',
+				),
+				admin_url( 'options-general.php' )
+			)
+		);
 		exit;
 	}
 
@@ -122,7 +129,16 @@ class CZCC_Admin {
 		CZCC_Settings::update_network_mode( $mode );
 
 		$tab = isset( $_POST['czcc_tab'] ) ? sanitize_key( wp_unslash( $_POST['czcc_tab'] ) ) : 'general';
-		wp_safe_redirect( add_query_arg( array( 'page' => 'czcc-network-settings', 'tab' => $tab, 'updated' => '1' ), network_admin_url( 'settings.php' ) ) );
+		wp_safe_redirect(
+			add_query_arg(
+				array(
+					'page'    => 'czcc-network-settings',
+					'tab'     => $tab,
+					'updated' => '1',
+				),
+				network_admin_url( 'settings.php' )
+			)
+		);
 		exit;
 	}
 
@@ -138,7 +154,16 @@ class CZCC_Admin {
 
 		CZCC_Settings::delete_site_settings();
 
-		wp_safe_redirect( add_query_arg( array( 'page' => 'czcc-settings', 'tab' => 'general', 'czcc_reset' => '1' ), admin_url( 'options-general.php' ) ) );
+		wp_safe_redirect(
+			add_query_arg(
+				array(
+					'page'       => 'czcc-settings',
+					'tab'        => 'general',
+					'czcc_reset' => '1',
+				),
+				admin_url( 'options-general.php' )
+			)
+		);
 		exit;
 	}
 
@@ -172,7 +197,16 @@ class CZCC_Admin {
 
 		$deleted = CZCC_Consent_Repository::purge_expired( get_current_blog_id(), 0 );
 
-		wp_safe_redirect( add_query_arg( array( 'page' => 'czcc-settings', 'tab' => 'log', 'purged' => (int) $deleted ), admin_url( 'options-general.php' ) ) );
+		wp_safe_redirect(
+			add_query_arg(
+				array(
+					'page'   => 'czcc-settings',
+					'tab'    => 'log',
+					'purged' => (int) $deleted,
+				),
+				admin_url( 'options-general.php' )
+			)
+		);
 		exit;
 	}
 
@@ -187,13 +221,20 @@ class CZCC_Admin {
 
 		$deleted = CZCC_Consent_Repository::delete_all( get_current_blog_id() );
 
-		wp_safe_redirect( add_query_arg( array( 'page' => 'czcc-settings', 'tab' => 'log', 'purged' => (int) $deleted ), admin_url( 'options-general.php' ) ) );
+		wp_safe_redirect(
+			add_query_arg(
+				array(
+					'page'   => 'czcc-settings',
+					'tab'    => 'log',
+					'purged' => (int) $deleted,
+				),
+				admin_url( 'options-general.php' )
+			)
+		);
 		exit;
 	}
 
-	/* ------------------------------------------------------------------ *
-	 * Shared UI helpers
-	 * ------------------------------------------------------------------ */
+	// ---- Shared UI helpers. ----
 
 	/**
 	 * Page header with title, version and quick links.
@@ -269,9 +310,7 @@ class CZCC_Admin {
 		echo '</div>';
 	}
 
-	/* ------------------------------------------------------------------ *
-	 * Site settings page
-	 * ------------------------------------------------------------------ */
+	// ---- Site settings page. ----
 
 	/**
 	 * Settings page router.
@@ -283,7 +322,7 @@ class CZCC_Admin {
 
 		$mode = CZCC_Settings::network_mode();
 
-		$tabs = array(
+		$tabs        = array(
 			'general'  => __( 'General', 'cz-cookie-consent' ),
 			'design'   => __( 'Design', 'cz-cookie-consent' ),
 			'services' => __( 'Categories & services', 'cz-cookie-consent' ),
@@ -327,7 +366,15 @@ class CZCC_Admin {
 		foreach ( $tabs as $slug => $label ) {
 			printf(
 				'<a href="%s" class="nav-tab%s">%s</a>',
-				esc_url( add_query_arg( array( 'page' => 'czcc-settings', 'tab' => $slug ), admin_url( 'options-general.php' ) ) ),
+				esc_url(
+					add_query_arg(
+						array(
+							'page' => 'czcc-settings',
+							'tab'  => $slug,
+						),
+						admin_url( 'options-general.php' )
+					)
+				),
 				$tab === $slug ? ' nav-tab-active' : '',
 				esc_html( $label )
 			);
@@ -400,7 +447,7 @@ class CZCC_Admin {
 	 * @param string $tab      Active tab.
 	 */
 	private static function render_hidden_state( array $settings, $tab ) {
-		$general_keys = array( 'consent_duration_days', 'config_version', 'banner_layout', 'banner_position', 'preferences_layout', 'wait_for_update', 'functionality_default', 'auto_purge_days' );
+		$general_keys  = array( 'consent_duration_days', 'config_version', 'banner_layout', 'banner_position', 'preferences_layout', 'wait_for_update', 'functionality_default', 'auto_purge_days' );
 		$general_flags = array( 'show_reject_button', 'equal_weight_buttons', 'flip_buttons', 'disable_page_interaction', 'hide_from_bots', 'url_passthrough', 'ads_data_redaction', 'gtm4wp_suppress_default', 'debug', 'delete_on_uninstall' );
 
 		if ( 'general' !== $tab ) {
@@ -935,9 +982,7 @@ class CZCC_Admin {
 		self::card_close();
 	}
 
-	/* ------------------------------------------------------------------ *
-	 * Network admin pages
-	 * ------------------------------------------------------------------ */
+	// ---- Network admin pages. ----
 
 	/**
 	 * Network admin: network-wide configuration page.
@@ -971,7 +1016,15 @@ class CZCC_Admin {
 		foreach ( $tabs as $slug => $label ) {
 			printf(
 				'<a href="%s" class="nav-tab%s">%s</a>',
-				esc_url( add_query_arg( array( 'page' => 'czcc-network-settings', 'tab' => $slug ), network_admin_url( 'settings.php' ) ) ),
+				esc_url(
+					add_query_arg(
+						array(
+							'page' => 'czcc-network-settings',
+							'tab'  => $slug,
+						),
+						network_admin_url( 'settings.php' )
+					)
+				),
 				$tab === $slug ? ' nav-tab-active' : '',
 				esc_html( $label )
 			);

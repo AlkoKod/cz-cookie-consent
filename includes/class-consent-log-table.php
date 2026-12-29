@@ -80,7 +80,7 @@ class CZCC_Consent_Log_Table extends WP_List_Table {
 			)
 		);
 
-		$this->items = $result['rows'];
+		$this->items           = $result['rows'];
 		$this->_column_headers = array( $this->get_columns(), array(), array() );
 
 		$this->set_pagination_args(
@@ -139,15 +139,15 @@ class CZCC_Consent_Log_Table extends WP_List_Table {
 
 			case 'gcm':
 				$signals = array(
-					'ads'  => $item['gcm_ad_storage'],
-					'ana'  => $item['gcm_analytics_storage'],
-					'aud'  => $item['gcm_ad_user_data'],
-					'adp'  => $item['gcm_ad_personalization'],
-					'fun'  => $item['gcm_functionality_storage'],
-					'per'  => $item['gcm_personalization_storage'],
-					'sec'  => $item['gcm_security_storage'],
+					'ads' => $item['gcm_ad_storage'],
+					'ana' => $item['gcm_analytics_storage'],
+					'aud' => $item['gcm_ad_user_data'],
+					'adp' => $item['gcm_ad_personalization'],
+					'fun' => $item['gcm_functionality_storage'],
+					'per' => $item['gcm_personalization_storage'],
+					'sec' => $item['gcm_security_storage'],
 				);
-				$out = array();
+				$out     = array();
 				foreach ( $signals as $label => $value ) {
 					$out[] = sprintf(
 						'<span class="czcc-gcm czcc-gcm-%1$s" title="%2$s">%3$s</span>',
